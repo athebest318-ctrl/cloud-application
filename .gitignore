@@ -17,3 +17,13 @@ reports/_assets/
 
 .vscode/
 *.prof
+
+*.key
+*.csr
+*.srl
+*.p12
+*.pfx
+*.pem
+pki/
+tls/
+*.lr42.bak
