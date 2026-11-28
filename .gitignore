@@ -27,3 +27,6 @@ reports/_assets/
 pki/
 tls/
 *.lr42.bak
+backups/
+*.dump
+*.dump.*

@@ -1,0 +1,141 @@
+=== Connection and baseline ===
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED      STATUS                 PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            7 days ago   Up 2 hours (healthy)   172.30.86.85:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             7 days ago   Up 2 hours (healthy)   5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   7 days ago   Up 2 hours (healthy)   8000/tcp
+ current_database  | current_user |                                                      version
+-------------------+--------------+--------------------------------------------------------------------------------------------------------------------
+ cloud_application | postgres     | PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+CREATE TABLE
+INSERT 0 3
+ id |               description               |         created_at
+----+-----------------------------------------+----------------------------
+  1 | Cloud Application: контрольная запись 1 | 2026-11-28 12:39:15.983946
+  2 | Cloud Application: контрольная запись 2 | 2026-11-28 12:39:15.983946
+  3 | Cloud Application: контрольная запись 3 | 2026-11-28 12:39:15.983946
+(3 rows)
+
+=== First archive ===
+Backup completed successfully
+File: /opt/cloud-application/deploy/backups/cloudapp_20261128_123916_Qe9oxC.dump
+
+real	0m1.056s
+user	0m0.140s
+sys	0m0.160s
+-rw------- 1 root root 27K Nov 28 17:39 /opt/cloud-application/deploy/backups/cloudapp_20261128_123916_Qe9oxC.dump
+/opt/cloud-application/deploy/backups/cloudapp_20261128_123916_Qe9oxC.dump 27461 bytes mode=600
+/opt/cloud-application/deploy/backups/cloudapp_20261128_123916_Qe9oxC.dump: PostgreSQL custom database dump - v1.16-0
+cloudapp_20261128_123916_Qe9oxC.dump: OK
+238; 1259 16555 TABLE public backup_test postgres
+237; 1259 16554 SEQUENCE public backup_test_id_seq postgres
+3568; 0 0 SEQUENCE OWNED BY public backup_test_id_seq postgres
+3349; 2604 16558 DEFAULT public backup_test id postgres
+3560; 0 16555 TABLE DATA public backup_test postgres
+3577; 0 0 SEQUENCE SET public backup_test_id_seq postgres
+3387; 2606 16563 CONSTRAINT public backup_test backup_test_pkey postgres
+=== Controlled loss, test database only ===
+DELETE 3
+ test_after_loss
+-----------------
+               0
+(1 row)
+
+ source_unchanged
+------------------
+                3
+(1 row)
+
+=== Timed restore ===
+
+real	0m0.263s
+user	0m0.036s
+sys	0m0.035s
+                   List of tables
+ Schema |          Name          | Type  |  Owner
+--------+------------------------+-------+----------
+ public | alembic_version        | table | postgres
+ public | auth_sessions          | table | postgres
+ public | backup_test            | table | postgres
+ public | permissions            | table | postgres
+ public | role_permissions       | table | postgres
+ public | roles                  | table | postgres
+ public | service_status_history | table | postgres
+ public | service_types          | table | postgres
+ public | services               | table | postgres
+ public | stored_objects         | table | postgres
+ public | users                  | table | postgres
+(11 rows)
+
+ id |               description               |         created_at
+----+-----------------------------------------+----------------------------
+  1 | Cloud Application: контрольная запись 1 | 2026-11-28 12:39:15.983946
+  2 | Cloud Application: контрольная запись 2 | 2026-11-28 12:39:15.983946
+  3 | Cloud Application: контрольная запись 3 | 2026-11-28 12:39:15.983946
+(3 rows)
+
+Verification: SUCCESS (all columns including timestamps)
+=== Compare row counts of all restored public tables ===
+alembic_version|1
+auth_sessions|0
+backup_test|3
+permissions|6
+role_permissions|15
+roles|4
+service_status_history|3
+service_types|3
+services|3
+stored_objects|0
+users|0
+All table row counts: MATCH
+=== Independent experiment: v1 / v2 / current ===
+INSERT 0 2
+Backup completed successfully
+File: /opt/cloud-application/deploy/backups/cloudapp_20261128_123921_ANuspA.dump
+
+real	0m1.012s
+user	0m0.154s
+sys	0m0.143s
+cloudapp_20261128_123921_ANuspA.dump: OK
+INSERT 0 1
+
+Database: cloud_application
+ id |               description
+----+-----------------------------------------
+  1 | Cloud Application: контрольная запись 1
+  2 | Cloud Application: контрольная запись 2
+  3 | Cloud Application: контрольная запись 3
+  4 | LR41: вторая копия, запись 4
+  5 | LR41: вторая копия, запись 5
+  6 | LR41: после второй копии, запись 6
+(6 rows)
+
+6
+
+Database: cloudapp_restore_v1_lr41_20261128
+ id |               description
+----+-----------------------------------------
+  1 | Cloud Application: контрольная запись 1
+  2 | Cloud Application: контрольная запись 2
+  3 | Cloud Application: контрольная запись 3
+(3 rows)
+
+3
+
+Database: cloudapp_restore_v2_lr41_20261128
+ id |               description
+----+-----------------------------------------
+  1 | Cloud Application: контрольная запись 1
+  2 | Cloud Application: контрольная запись 2
+  3 | Cloud Application: контрольная запись 3
+  4 | LR41: вторая копия, запись 4
+  5 | LR41: вторая копия, запись 5
+(5 rows)
+
+5
+/opt/cloud-application/deploy/backups/cloudapp_20261128_123916_Qe9oxC.dump 27461 bytes mode=600
+/opt/cloud-application/deploy/backups/cloudapp_20261128_123921_ANuspA.dump 27507 bytes mode=600
+0d8edb5998a4725a7ec7cf9d8fe5047f68aec3458a675a60d6908c4d013f219f  cloudapp_20261128_123916_Qe9oxC.dump
+5ac3b88f7bb8f20a1f8bce56209a7eae2fce28442ed6067e0058d9e8664df289  cloudapp_20261128_123921_ANuspA.dump
+Final independent experiment: source=6, v1=3, v2=5; PASS

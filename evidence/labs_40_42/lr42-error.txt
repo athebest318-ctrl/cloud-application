@@ -1,0 +1,1 @@
+2026/11/28 17:44:10 [error] 93607#93607: *37 connect() failed (111: Connection refused) while connecting to upstream, client: 172.30.80.1, server: cloudapp.test, request: "GET /status HTTP/1.1", upstream: "http://127.0.0.1:8080/status", host: "cloudapp.test"

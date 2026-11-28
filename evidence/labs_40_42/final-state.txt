@@ -1,0 +1,24 @@
+enabled
+enabled
+active
+active
+-N DOCKER-USER
+-A DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdst 172.30.86.85 --ctorigdstport 8080 -j CLOUDAPP-LR40
+-N CLOUDAPP-LR40
+-A CLOUDAPP-LR40 -s 172.30.80.1/32 -j ACCEPT
+-A CLOUDAPP-LR40 -j DROP
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            8 minutes ago   Up 6 minutes (healthy)   127.0.0.1:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             7 days ago      Up 2 hours (healthy)     5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   7 days ago      Up 2 hours (healthy)     8000/tcp
+ count
+-------
+     6
+(1 row)
+
+700 /etc/cloud-application/pki/ca
+600 /etc/cloud-application/pki/ca/ca.key
+700 /etc/nginx/tls/cloudapp
+600 /etc/nginx/tls/cloudapp/cloudapp.key
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

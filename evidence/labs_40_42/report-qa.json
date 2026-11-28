@@ -1,0 +1,30 @@
+{
+  "40": {
+    "pages": 6,
+    "questions": 43,
+    "author_date_lines": false,
+    "sha256": "60c5c6015b9cb230bb48b124c850f16b7fa2ca378d7657155cc18e0ee9402323",
+    "visual_review": "all pages inspected"
+  },
+  "41": {
+    "pages": 5,
+    "questions": 12,
+    "author_date_lines": false,
+    "sha256": "514aa846418d5324dc5e70fcc828a6eaab1e4fe86bb436d560cf55233c67d85a",
+    "visual_review": "all pages inspected"
+  },
+  "42": {
+    "pages": 7,
+    "questions": 30,
+    "author_date_lines": false,
+    "sha256": "402f8e9bc3ef680977a2f0b7b6e6bdb34495ef162c30a44089c128616cdb2469",
+    "visual_review": "all pages inspected"
+  },
+  "secret_scan": "passed; archives and keys remain local",
+  "project_tests": {
+    "passed": 40,
+    "warnings": 2
+  },
+  "runtime_http_checks": 18,
+  "runtime_https_checks": 18
+}

@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "path": "/status",
+      "scheme": "http",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "HTTP/1.1 301 Moved Permanently\r\nServer: nginx/1.24.0 (Ubuntu)\r\nDate: Sat, 28 Nov 2026 12:44:09 GMT\r\nContent-Type: text/html\r\nContent-Length: 178\r\nConnection: keep-alive\r\nLocation: https://cloudapp.test/status\r\n\r\n<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=301\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/docs",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "HTTP_CODE=200\r\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/auth/me",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "{\"detail\":\"Authentication required\"}\nHTTP_CODE=401\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/lr42-not-found",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "{\"detail\":\"Not Found\"}\nHTTP_CODE=404\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "http",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "ip_url": true,
+      "explicit_ca": true,
+      "exit": 60,
+      "stdout": "HTTP_CODE=000\nTLS=0",
+      "stderr": "curl: (60) SSL peer certificate or SSH remote key was not OK\r\nMore details here: https://curl.se/docs/sslcerts.html\r\n\r\ncurl failed to verify the legitimacy of the server and therefore could not\r\nestablish a secure connection to it. To learn more about this situation and\r\nhow to fix it, please visit the webpage mentioned above."
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": false,
+      "exit": 60,
+      "stdout": "HTTP_CODE=000\nTLS=0",
+      "stderr": "curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - Цепочка сертификатов выпущена центром сертификации, не имеющим доверия.\r\nMore details here: https://curl.se/docs/sslcerts.html\r\n\r\ncurl failed to verify the legitimacy of the server and therefore could not\r\nestablish a secure connection to it. To learn more about this situation and\r\nhow to fix it, please visit the webpage mentioned above."
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "<html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=502\nTLS=0",
+      "stderr": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "ip_url": false,
+      "explicit_ca": true,
+      "exit": 0,
+      "stdout": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200\nTLS=0",
+      "stderr": ""
+    }
+  ],
+  "ports": {
+    "80": true,
+    "443": true,
+    "8080": false,
+    "5432": false,
+    "9000": false
+  },
+  "nginx_during_failure": "active",
+  "tls": "CONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN = cloudapp.test\nHash used: SHA256\nSignature type: RSA-PSS\nVerification: OK\nServer Temp Key: X25519, 253 bits\nDONE",
+  "nginx_version": "nginx version: nginx/1.24.0 (Ubuntu)",
+  "certificate": "issuer=CN = Cloud Application Lab CA\nnotBefore=Nov 28 12:42:37 2026 GMT\nnotAfter=Feb 26 12:42:37 2027 GMT\nX509v3 Subject Alternative Name: \n    DNS:cloudapp.test",
+  "internal_notification": "{'service': 'notification', 'status': 'running'}",
+  "postgres": "/var/run/postgresql:5432 - accepting connections"
+}

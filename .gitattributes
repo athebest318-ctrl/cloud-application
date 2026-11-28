@@ -2,3 +2,5 @@
 docker/lr35/* text eol=lf
 deploy/*.sh text eol=lf
 deploy/*.service text eol=lf
+deploy/nginx/*.sh text eol=lf
+scripts/*.sh text eol=lf
