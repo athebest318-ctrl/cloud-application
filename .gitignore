@@ -17,3 +17,9 @@ reports/_assets/
 
 .vscode/
 *.prof
+
+# LR44 Database backups
+backups/
+*.dump
+*.sql.tmp
+*.dump.tmp
