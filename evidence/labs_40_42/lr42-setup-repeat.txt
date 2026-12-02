@@ -1,0 +1,26 @@
+/usr/sbin/nginx
+nginx version: nginx/1.24.0 (Ubuntu)
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            22 seconds ago   Up 21 seconds (healthy)   127.0.0.1:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             7 days ago       Up 2 hours (healthy)      5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   7 days ago       Up 2 hours (healthy)      8000/tcp
+ Container cloudapp-lr38-app-1  Running
+ Container cloudapp-lr38-app-1  Waiting
+ Container cloudapp-lr38-app-1  Healthy
+127.0.0.1:8080
+{"status":"ok","service":"CloudApplication","environment":"production","host":"0.0.0.0","port":8000,"api_prefix":"/api"}/etc/nginx/tls/cloudapp/cloudapp.crt: OK
+notBefore=Nov 28 12:42:37 2026 GMT
+notAfter=Feb 26 12:42:37 2027 GMT
+issuer=CN = Cloud Application Lab CA
+X509v3 Subject Alternative Name:
+    DNS:cloudapp.test
+Certificate will not expire
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+a207b0d450e9c55bfe4dd9350437350e0b94faf62880726b0c103649a76be61c  /root/cloudapp-lab-ca.crt
+notAfter=Feb 26 12:42:37 2027 GMT
+Certificate will not expire
+Certificate status: OK
+{"status":"ok","service":"CloudApplication","environment":"production","host":"0.0.0.0","port":8000,"api_prefix":"/api"}

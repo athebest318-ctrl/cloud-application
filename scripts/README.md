@@ -36,6 +36,20 @@
 
 Каталог имеет права 700, файлы — 600.
 
+Совместимость с ЛР 41: `CLOUDAPP_DEPLOY_DIR` задаёт каталог рабочего Compose,
+`CLOUDAPP_BACKUP_DIR` — каталог архивов и имеет приоритет над `BACKUP_DIR`.
+Без этих параметров сохраняется приведённый выше каталог ЛР 44.
+Архив проверяется через `pg_restore --list`; рядом сохраняется SHA-256:
+
+    cd /path/to/backups
+    sha256sum -c cloudapp_....dump.sha256
+
+Для отдельного стенда ЛР 40–42:
+
+    CLOUDAPP_DEPLOY_DIR=/opt/cloud-application/deploy \
+      CLOUDAPP_BACKUP_DIR=/opt/cloud-application/deploy/backups \
+      bash scripts/backup.sh
+
 ## Восстановление
 
 Создать отдельную тестовую базу:

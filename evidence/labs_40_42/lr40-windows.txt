@@ -1,0 +1,84 @@
+=== Baseline without policy ===
+
+ComputerName            : 172.30.86.85
+RemoteAddress           : 172.30.86.85
+RemotePort              : 8080
+NameResolutionResults   : 172.30.86.85
+MatchingIPsecRules      :
+NetworkIsolationContext : Internet
+IsAdmin                 : False
+InterfaceAlias          : vEthernet (WSL (Hyper-V firewall))
+SourceAddress           : 172.30.80.1
+NetRoute (NextHop)      : 0.0.0.0
+TcpTestSucceeded        : True
+
+=== Allowed client ===
+ComputerName            : 172.30.86.85
+RemoteAddress           : 172.30.86.85
+RemotePort              : 8080
+NameResolutionResults   : 172.30.86.85
+MatchingIPsecRules      :
+NetworkIsolationContext : Internet
+IsAdmin                 : False
+InterfaceAlias          : vEthernet (WSL (Hyper-V firewall))
+SourceAddress           : 172.30.80.1
+NetRoute (NextHop)      : 0.0.0.0
+TcpTestSucceeded        : True
+
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100    120 100    120   0      0  49140      0                              0
+100    120 100    120   0      0  46547      0                              0
+100    120 100    120   0      0  44977      0                              0
+{"status":"ok","service":"CloudApplication","environment":"production","host":"0.0.0.0","port":8000,"api_prefix":"/api"}
+=== Controlled block ===
+TCP connect to (172.30.86.85 : 8080) failed
+ComputerName            : 172.30.86.85
+RemoteAddress           : 172.30.86.85
+RemotePort              : 8080
+NameResolutionResults   : 172.30.86.85
+MatchingIPsecRules      :
+NetworkIsolationContext : Internet
+IsAdmin                 : False
+InterfaceAlias          : vEthernet (WSL (Hyper-V firewall))
+SourceAddress           : 172.30.80.1
+NetRoute (NextHop)      : 0.0.0.0
+PingSucceeded           : True
+PingReplyDetails (RTT)  : 0 ms
+TcpTestSucceeded        : False
+
+curl: (28) Connection timed out after 3004 milliseconds
+Chain CLOUDAPP-LR40 (1 references)
+num   pkts bytes target     prot opt in     out     source               destination
+1        7   364 DROP       0    --  *      *       172.30.80.1          0.0.0.0/0
+2       10   511 ACCEPT     0    --  *      *       172.30.80.1          0.0.0.0/0
+3        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0
+healthy
+{"status":"ok","service":"CloudApplication","environment":"production","host":"0.0.0.0","port":8000,"api_prefix":"/api"}
+=== Restored access ===
+ComputerName            : 172.30.86.85
+RemoteAddress           : 172.30.86.85
+RemotePort              : 8080
+NameResolutionResults   : 172.30.86.85
+MatchingIPsecRules      :
+NetworkIsolationContext : Internet
+IsAdmin                 : False
+InterfaceAlias          : vEthernet (WSL (Hyper-V firewall))
+SourceAddress           : 172.30.80.1
+NetRoute (NextHop)      : 0.0.0.0
+TcpTestSucceeded        : True
+
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100    120 100    120   0      0   5866      0                              0
+100    120 100    120   0      0   5835      0                              0
+100    120 100    120   0      0   5799      0                              0
+{"status":"ok","service":"CloudApplication","environment":"production","host":"0.0.0.0","port":8000,"api_prefix":"/api"}
+Chain CLOUDAPP-LR40 (1 references)
+num   pkts bytes target     prot opt in     out     source               destination
+1       20  1022 ACCEPT     0    --  *      *       172.30.80.1          0.0.0.0/0
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0

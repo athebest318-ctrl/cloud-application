@@ -1,0 +1,32 @@
+[
+  {
+    "Host": "172.30.86.85",
+    "Port": 80,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": true
+  },
+  {
+    "Host": "172.30.86.85",
+    "Port": 443,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": true
+  },
+  {
+    "Host": "172.30.86.85",
+    "Port": 8080,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": false
+  },
+  {
+    "Host": "172.30.86.85",
+    "Port": 5432,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": false
+  },
+  {
+    "Host": "172.30.86.85",
+    "Port": 9000,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": false
+  }
+]
