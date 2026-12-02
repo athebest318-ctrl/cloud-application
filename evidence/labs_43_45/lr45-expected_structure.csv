@@ -1,0 +1,4 @@
+ordinal_position,column_name,data_type,is_nullable,is_identity,identity_generation,character_maximum_length,column_default
+1,id,integer,NO,YES,ALWAYS,,
+2,description,character varying,NO,NO,,200,
+3,created_at,timestamp with time zone,NO,NO,,,CURRENT_TIMESTAMP

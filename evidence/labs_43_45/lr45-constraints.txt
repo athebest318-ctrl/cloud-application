@@ -1,0 +1,12 @@
+BEGIN
+NOTICE:  NOT NULL verification: PASS
+DO
+ROLLBACK
+BEGIN
+NOTICE:  Primary key verification: PASS
+DO
+ROLLBACK
+BEGIN
+NOTICE:  Identity verification: PASS, new id = 8
+DO
+ROLLBACK

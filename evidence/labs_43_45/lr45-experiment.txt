@@ -1,0 +1,175 @@
+=== Preparation and preservation of prior records ===
+BEGIN
+DO
+COMMIT
+ id |               description               |          created_at
+----+-----------------------------------------+-------------------------------
+  1 | Cloud Application: контрольная запись 1 | 2026-11-28 12:39:15.983946+00
+  2 | Cloud Application: контрольная запись 2 | 2026-11-28 12:39:15.983946+00
+  3 | Cloud Application: контрольная запись 3 | 2026-11-28 12:39:15.983946+00
+  4 | LR41: вторая копия, запись 4            | 2026-11-28 12:39:21.013799+00
+  5 | LR41: вторая копия, запись 5            | 2026-11-28 12:39:21.013799+00
+  6 | LR41: после второй копии, запись 6      | 2026-11-28 12:39:22.266378+00
+(6 rows)
+
+Verification directory: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.4G  954G   1% /
+psql (PostgreSQL) 18.7 (Debian 18.7-1.pgdg13+5)
+id,description,created_at_utc
+1,Cloud Application: контрольная запись 1,2026-11-28 12:39:15.983946
+2,Cloud Application: контрольная запись 2,2026-11-28 12:39:15.983946
+3,Cloud Application: контрольная запись 3,2026-11-28 12:39:15.983946
+4,"LR41: вторая копия, запись 4",2026-11-28 12:39:21.013799
+5,"LR41: вторая копия, запись 5",2026-11-28 12:39:21.013799
+6,"LR41: после второй копии, запись 6",2026-11-28 12:39:22.266378
+ordinal_position,column_name,data_type,is_nullable,is_identity,identity_generation,character_maximum_length,column_default
+1,id,integer,NO,YES,ALWAYS,,
+2,description,character varying,NO,NO,,200,
+3,created_at,timestamp with time zone,NO,NO,,,CURRENT_TIMESTAMP
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+5a2b6bb0660eaf37aba17665ea6f6964ef09cdb316519bbc63aa66afdf3307fa  cloudapp_reference.dump
+a8522683134a257eda743e5ae8d5797b0024b454ac6131204de5a0db1fc71b92  expected_records.csv
+06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7  expected_count.txt
+fe7ac45d080bc31d97d28a8d7eab488737fd030d11721b297706f6ebcacf12f4  expected_structure.csv
+6; 2615 17218 SCHEMA - lr44_lab postgres
+241; 1259 17220 TABLE lr44_lab backup_test postgres
+240; 1259 17219 SEQUENCE lr44_lab backup_test_id_seq postgres
+3571; 0 17220 TABLE DATA lr44_lab backup_test postgres
+3587; 0 0 SEQUENCE SET lr44_lab backup_test_id_seq postgres
+3396; 2606 17228 CONSTRAINT lr44_lab backup_test backup_test_pkey postgres
+102 /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/archive_contents.txt
+=== Appended bytes and broken header on copies ===
+Variant: modified
+cloudapp_reference.dump: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+SHA mismatch detected
+Archive list: readable
+Variant: corrupted
+cloudapp_reference.dump: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+SHA mismatch detected
+Archive list: FAIL
+pg_restore: error: input file does not appear to be a valid tar archive
+29441 /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/cloudapp_reference.dump
+29463 /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/modified/cloudapp_reference.dump
+29441 /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/corrupted/cloudapp_reference.dump
+=== Positive automated verification ===
+Cloud Application backup verification
+Started: 2026-12-02T16:34:25+05:00
+Required files: PASS
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+SHA-256 verification: PASS
+Archive inspection: PASS
+Verification database: cloudapp_lr45_20261202_113426_12014
+Control restore: PASS
+Restore duration: 344 ms
+Record count: PASS
+Data verification: PASS
+Structure verification: PASS
+Constraints verification: PASS
+Rollback data preservation: PASS
+Overall result: PASS
+Finished: 2026-12-02T16:34:29+05:00
+Verification database retained: cloudapp_lr45_20261202_113426_12014
+Results: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/run_5MAogIb8
+=== Negative cases ===
+Verification scenario: negative_hash
+Cloud Application backup verification
+Started: 2026-12-02T16:34:29+05:00
+Required files: PASS
+cloudapp_reference.dump: FAILED
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+Overall result: FAIL (stage=sha256, exit=1)
+Results: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_hash/run_I3Nd99Ox
+Expected nonzero exit: PASS
+No database created after SHA failure: PASS
+Verification scenario: negative_count
+Cloud Application backup verification
+Started: 2026-12-02T16:34:29+05:00
+Required files: PASS
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+SHA-256 verification: PASS
+Archive inspection: PASS
+Verification database: cloudapp_lr45_20261202_113430_12932
+Control restore: PASS
+Restore duration: 348 ms
+--- /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/expected_count.txt	2026-12-02 16:34:29.126307125 +0500
++++ /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/run_OZX5Sj6u/actual_count.txt	2026-12-02 16:34:31.711328578 +0500
+@@ -1 +1 @@
+-7
++6
+Overall result: FAIL (stage=record-count, exit=1)
+Results: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/run_OZX5Sj6u
+Expected nonzero exit: PASS
+Verification scenario: negative_data
+Cloud Application backup verification
+Started: 2026-12-02T16:34:31+05:00
+Required files: PASS
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+SHA-256 verification: PASS
+Archive inspection: PASS
+Verification database: cloudapp_lr45_20261202_113432_9764
+Control restore: PASS
+Restore duration: 342 ms
+Record count: PASS
+--- /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/expected_records.csv	2026-12-02 16:34:29.144705821 +0500
++++ /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/run_fof2eecZ/actual_records.csv	2026-12-02 16:34:33.931328514 +0500
+@@ -1,5 +1,5 @@
+ id,description,created_at_utc
+-1,Cloud Application: контрольная запись 1 [changed expected value],2026-11-28 12:39:15.983946
++1,Cloud Application: контрольная запись 1,2026-11-28 12:39:15.983946
+ 2,Cloud Application: контрольная запись 2,2026-11-28 12:39:15.983946
+ 3,Cloud Application: контрольная запись 3,2026-11-28 12:39:15.983946
+ 4,"LR41: вторая копия, запись 4",2026-11-28 12:39:21.013799
+Overall result: FAIL (stage=data, exit=1)
+Results: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/run_fof2eecZ
+Expected nonzero exit: PASS
+=== Older preserved archive (LR41; no LR44 generation files survived) ===
+ older_public_count
+--------------------
+                  3
+(1 row)
+
+ current_lr44_count
+--------------------
+                  6
+(1 row)
+
+=== Current backup.sh and integrity sidecar ===
+Starting Cloud Application backup
+Database: cloud_application
+Time: 2026-12-02T16:34:36+05:00
+Backup completed successfully
+Backup file: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/backup-script/cloudapp_20261202T113436Z_8BBrP4.dump
+File: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/backup-script/cloudapp_20261202T113436Z_8BBrP4.dump
+Backup size: 32K
+Finished: 2026-12-02T16:34:37+05:00
+cloudapp_20261202T113436Z_8BBrP4.dump: OK
+=== Original reference intact and source data preserved ===
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+Source teaching records unchanged: PASS
+/var/run/postgresql:5432 - accepting connections
+{'service': 'notification', 'status': 'running'}
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED       STATUS                    PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            3 days ago    Up 10 minutes (healthy)   127.0.0.1:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             11 days ago   Up 10 minutes (healthy)   5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   11 days ago   Up 10 minutes (healthy)   8000/tcp

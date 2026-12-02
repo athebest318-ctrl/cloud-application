@@ -1,0 +1,24 @@
+{
+  "directory": "/opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0",
+  "runs": [
+    {
+      "scenario": "positive",
+      "report": "Cloud Application backup verification\nStarted: 2026-12-02T16:34:25+05:00\nRequired files: PASS\ncloudapp_reference.dump: OK\nexpected_records.csv: OK\nexpected_count.txt: OK\nexpected_structure.csv: OK\nSHA-256 verification: PASS\nArchive inspection: PASS\nVerification database: cloudapp_lr45_20261202_113426_12014\nControl restore: PASS\nRestore duration: 344 ms\nRecord count: PASS\nData verification: PASS\nStructure verification: PASS\nConstraints verification: PASS\nRollback data preservation: PASS\nOverall result: PASS\nFinished: 2026-12-02T16:34:29+05:00\nVerification database retained: cloudapp_lr45_20261202_113426_12014\nResults: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/run_5MAogIb8",
+      "database": "cloudapp_lr45_20261202_113426_12014"
+    },
+    {
+      "scenario": "negative_hash",
+      "report": "Cloud Application backup verification\nStarted: 2026-12-02T16:34:29+05:00\nRequired files: PASS\ncloudapp_reference.dump: FAILED\nexpected_records.csv: OK\nexpected_count.txt: OK\nexpected_structure.csv: OK\nsha256sum: WARNING: 1 computed checksum did NOT match\nOverall result: FAIL (stage=sha256, exit=1)\nResults: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_hash/run_I3Nd99Ox"
+    },
+    {
+      "scenario": "negative_count",
+      "report": "Cloud Application backup verification\nStarted: 2026-12-02T16:34:29+05:00\nRequired files: PASS\ncloudapp_reference.dump: OK\nexpected_records.csv: OK\nexpected_count.txt: OK\nexpected_structure.csv: OK\nSHA-256 verification: PASS\nArchive inspection: PASS\nVerification database: cloudapp_lr45_20261202_113430_12932\nControl restore: PASS\nRestore duration: 348 ms\n--- /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/expected_count.txt\t2026-12-02 16:34:29.126307125 +0500\n+++ /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/run_OZX5Sj6u/actual_count.txt\t2026-12-02 16:34:31.711328578 +0500\n@@ -1 +1 @@\n-7\n+6\nOverall result: FAIL (stage=record-count, exit=1)\nResults: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_count/run_OZX5Sj6u",
+      "database": "cloudapp_lr45_20261202_113430_12932"
+    },
+    {
+      "scenario": "negative_data",
+      "report": "Cloud Application backup verification\nStarted: 2026-12-02T16:34:31+05:00\nRequired files: PASS\ncloudapp_reference.dump: OK\nexpected_records.csv: OK\nexpected_count.txt: OK\nexpected_structure.csv: OK\nSHA-256 verification: PASS\nArchive inspection: PASS\nVerification database: cloudapp_lr45_20261202_113432_9764\nControl restore: PASS\nRestore duration: 342 ms\nRecord count: PASS\n--- /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/expected_records.csv\t2026-12-02 16:34:29.144705821 +0500\n+++ /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/run_fof2eecZ/actual_records.csv\t2026-12-02 16:34:33.931328514 +0500\n@@ -1,5 +1,5 @@\n id,description,created_at_utc\n-1,Cloud Application: контрольная запись 1 [changed expected value],2026-11-28 12:39:15.983946\n+1,Cloud Application: контрольная запись 1,2026-11-28 12:39:15.983946\n 2,Cloud Application: контрольная запись 2,2026-11-28 12:39:15.983946\n 3,Cloud Application: контрольная запись 3,2026-11-28 12:39:15.983946\n 4,\"LR41: вторая копия, запись 4\",2026-11-28 12:39:21.013799\nOverall result: FAIL (stage=data, exit=1)\nResults: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/negative_data/run_fof2eecZ",
+      "database": "cloudapp_lr45_20261202_113432_9764"
+    }
+  ]
+}

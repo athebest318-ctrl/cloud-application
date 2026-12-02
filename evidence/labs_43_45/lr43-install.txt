@@ -1,0 +1,25 @@
+UFW backup: /root/ufw-before-lr43-20261202-OorkjA
+Status: inactive
+=== Original services and publication ===
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED       STATUS                   PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            3 days ago    Up 7 minutes (healthy)   127.0.0.1:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             11 days ago   Up 7 minutes (healthy)   5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   11 days ago   Up 7 minutes (healthy)   8000/tcp
+active
+-P INPUT ACCEPT
+-N DOCKER-USER
+-A DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdst 172.30.86.85 --ctorigdstport 8080 -j CLOUDAPP-LR40
+LISTEN 0      4096        127.0.0.1:8080       0.0.0.0:*
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*
+LISTEN 0      511           0.0.0.0:443        0.0.0.0:*
+LISTEN 0      511              [::]:80            [::]:*
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+=== Bound listeners ===
+LISTEN 0      4096        127.0.0.1:8080       0.0.0.0:*
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*
+LISTEN 0      511           0.0.0.0:443        0.0.0.0:*
+LISTEN 0      511              [::]:80            [::]:*
+Firewall is active and enabled on system startup
+Logging enabled
+ERROR: Invalid position '1'

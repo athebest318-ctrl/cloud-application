@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "path": "/status",
+      "scheme": "http",
+      "exit": 0,
+      "output": "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=301",
+      "error": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "exit": 0,
+      "output": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/docs",
+      "scheme": "https",
+      "exit": 0,
+      "output": "<!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>CloudApplication - Swagger UI</title>\n    </head>\n    <body>\n    <div id=\"swagger-ui\">\n    </div>\n    <script src=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js\"></script>\n    <!-- `SwaggerUIBundle` is now available on the page -->\n    <script>\n    const ui = SwaggerUIBundle({\n        url: '/openapi.json',\n    \"dom_id\": \"#swagger-ui\",\n\"layout\": \"BaseLayout\",\n\"deepLinking\": true,\n\"showExtensions\": true,\n\"showCommonExtensions\": true,\noauth2RedirectUrl: window.location.origin + '/docs/oauth2-redirect',\n    presets: [\n        SwaggerUIBundle.presets.apis,\n        SwaggerUIBundle.SwaggerUIStandalonePreset\n        ],\n    })\n    </script>\n    </body>\n    </html>\n    \nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/lr43-access-check",
+      "scheme": "https",
+      "exit": 0,
+      "output": "Cloud Application: access granted\n\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/status?lr43-blocked=443",
+      "scheme": "https",
+      "exit": 28,
+      "output": "HTTP_CODE=000",
+      "error": "curl: (28) Connection timed out after 3012 milliseconds"
+    },
+    {
+      "path": "/status",
+      "scheme": "http",
+      "exit": 0,
+      "output": "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=301",
+      "error": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "exit": 0,
+      "output": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/status?lr43-blocked=80",
+      "scheme": "http",
+      "exit": 28,
+      "output": "HTTP_CODE=000",
+      "error": "curl: (28) Connection timed out after 3004 milliseconds"
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "exit": 0,
+      "output": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "http",
+      "exit": 0,
+      "output": "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=301",
+      "error": ""
+    },
+    {
+      "path": "/lr43-access-check",
+      "scheme": "https",
+      "exit": 0,
+      "output": "<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>nginx/1.24.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n\nHTTP_CODE=403",
+      "error": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "exit": 0,
+      "output": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/lr43-access-check",
+      "scheme": "https",
+      "exit": 0,
+      "output": "Cloud Application: access granted\n\nHTTP_CODE=200",
+      "error": ""
+    },
+    {
+      "path": "/status",
+      "scheme": "https",
+      "exit": 0,
+      "output": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}\nHTTP_CODE=200",
+      "error": ""
+    }
+  ],
+  "initial_ports": {
+    "80": true,
+    "443": true,
+    "8080": false,
+    "5432": false,
+    "9000": false
+  },
+  "tnc_allowed": {
+    "Port": 443,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": true
+  },
+  "tcp_blocked_443": false,
+  "rules_during_443": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 172.30.86.85 443/tcp on eth0 DENY IN     172.30.80.1                (log) # LR43 temporary 443 deny\n[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client\n[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others\n[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others",
+  "tnc_blocked": {
+    "Port": 443,
+    "Source": "172.30.80.1",
+    "TcpTestSucceeded": false
+  },
+  "internal_during_443": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}",
+  "nginx_during_443": "active",
+  "app_during_443": "healthy",
+  "tcp_blocked_80": false,
+  "rules_during_80": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client\n[ 2] 172.30.86.85 80/tcp on eth0 DENY IN     172.30.80.1                (log) # LR43 temporary 80 deny\n[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others\n[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others",
+  "internal_during_80": "{\"status\":\"ok\",\"service\":\"CloudApplication\",\"environment\":\"production\",\"host\":\"0.0.0.0\",\"port\":8000,\"api_prefix\":\"/api\"}",
+  "nginx_during_80": "active",
+  "app_during_80": "healthy",
+  "tcp_during_nginx_deny": true,
+  "ufw_rules": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client\n[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client\n[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others\n[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others",
+  "listeners": "LISTEN 0      4096        127.0.0.1:8080       0.0.0.0:*          \nLISTEN 0      511      172.30.86.85:80         0.0.0.0:*          \nLISTEN 0      511      172.30.86.85:443        0.0.0.0:*",
+  "notification": "{'service': 'notification', 'status': 'running'}",
+  "postgres": "/var/run/postgresql:5432 - accepting connections",
+  "second_client": "Not available; not tested",
+  "ufw_log_lines": 29
+}

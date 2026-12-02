@@ -1,0 +1,21 @@
+Cloud Application backup verification
+Started: 2026-12-02T16:51:02+05:00
+Required files: PASS
+cloudapp_reference.dump: OK
+expected_records.csv: OK
+expected_count.txt: OK
+expected_structure.csv: OK
+SHA-256 verification: PASS
+Archive inspection: PASS
+Verification database: cloudapp_lr45_20261202_115103_20623
+Control restore: PASS
+Restore duration: 432 ms
+Record count: PASS
+Data verification: PASS
+Structure verification: PASS
+Constraints verification: PASS
+Rollback data preservation: PASS
+Overall result: PASS
+Finished: 2026-12-02T16:51:06+05:00
+Verification database retained: cloudapp_lr45_20261202_115103_20623
+Results: /opt/cloud-application/deploy/backups/lr45_20261202T113421Z_zqlEe0/run_5hcbaxgN
