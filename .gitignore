@@ -33,3 +33,5 @@ backups/
 *.dump.*
 *.sql.tmp
 *.dump.tmp
+network-policy-lr43.env
+*.lr43.bak

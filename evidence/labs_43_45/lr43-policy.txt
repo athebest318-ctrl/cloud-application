@@ -1,0 +1,37 @@
+Rule added
+Rule inserted
+Rule inserted
+Rule inserted
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client
+[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client
+[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others
+[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others
+
+Skipping inserting existing rule
+Skipping inserting existing rule
+Skipping inserting existing rule
+Skipping inserting existing rule
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client
+[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client
+[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others
+[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others
+
+Firewall reloaded
+enabled
+LISTEN 0      4096        127.0.0.1:8080       0.0.0.0:*
+LISTEN 0      511           0.0.0.0:80         0.0.0.0:*
+LISTEN 0      511           0.0.0.0:443        0.0.0.0:*
+LISTEN 0      511              [::]:80            [::]:*
+/var/run/postgresql:5432 - accepting connections
+  File "<string>", line 1
+    import httpx; print(httpx.get(\047http://notification:9000/status\047).json())
+                                   ^
+SyntaxError: unexpected character after line continuation character

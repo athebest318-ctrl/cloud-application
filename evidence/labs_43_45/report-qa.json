@@ -1,0 +1,27 @@
+{
+  "43": {
+    "pages": 7,
+    "questions": 36,
+    "author_date_lines": false,
+    "sha256": "2808caeba3317bd4659067ed842378f5ed4bc5aa800751a1493a4d9840986f5e",
+    "visual_review": "all pages inspected"
+  },
+  "45": {
+    "pages": 10,
+    "questions": 40,
+    "author_date_lines": false,
+    "sha256": "67b03991c1bf1cd105032e46b298d3051f832bf4c56cfd6417d3baebdcc51094",
+    "visual_review": "all pages inspected"
+  },
+  "secret_scan": "PASS; full archives and keys remain local",
+  "project_tests": {
+    "passed": 40,
+    "warnings": 2
+  },
+  "runtime_checks": 18,
+  "lr45_negative_cases": [
+    "sha256: FAIL before database creation",
+    "record-count: FAIL",
+    "data: FAIL with matching count"
+  ]
+}

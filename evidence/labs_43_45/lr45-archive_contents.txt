@@ -1,0 +1,102 @@
+;
+; Archive created at 2026-12-02 11:34:24 UTC
+;     dbname: cloud_application
+;     TOC Entries: 91
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)
+;     Dumped by pg_dump version: 18.7 (Debian 18.7-1.pgdg13+5)
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 17218 SCHEMA - lr44_lab postgres
+241; 1259 17220 TABLE lr44_lab backup_test postgres
+240; 1259 17219 SEQUENCE lr44_lab backup_test_id_seq postgres
+224; 1259 16423 TABLE public alembic_version postgres
+232; 1259 16490 TABLE public auth_sessions postgres
+231; 1259 16489 SEQUENCE public auth_sessions_id_seq postgres
+3578; 0 0 SEQUENCE OWNED BY public auth_sessions_id_seq postgres
+239; 1259 16555 TABLE public backup_test postgres
+238; 1259 16554 SEQUENCE public backup_test_id_seq postgres
+3579; 0 0 SEQUENCE OWNED BY public backup_test_id_seq postgres
+234; 1259 16509 TABLE public permissions postgres
+233; 1259 16508 SEQUENCE public permissions_id_seq postgres
+3580; 0 0 SEQUENCE OWNED BY public permissions_id_seq postgres
+237; 1259 16532 TABLE public role_permissions postgres
+236; 1259 16521 TABLE public roles postgres
+235; 1259 16520 SEQUENCE public roles_id_seq postgres
+3581; 0 0 SEQUENCE OWNED BY public roles_id_seq postgres
+226; 1259 16440 TABLE public service_status_history postgres
+225; 1259 16439 SEQUENCE public service_status_history_id_seq postgres
+3582; 0 0 SEQUENCE OWNED BY public service_status_history_id_seq postgres
+221; 1259 16403 TABLE public service_types postgres
+220; 1259 16402 SEQUENCE public service_types_id_seq postgres
+3583; 0 0 SEQUENCE OWNED BY public service_types_id_seq postgres
+223; 1259 16411 TABLE public services postgres
+222; 1259 16410 SEQUENCE public services_id_seq postgres
+3584; 0 0 SEQUENCE OWNED BY public services_id_seq postgres
+228; 1259 16458 TABLE public stored_objects postgres
+227; 1259 16457 SEQUENCE public stored_objects_id_seq postgres
+3585; 0 0 SEQUENCE OWNED BY public stored_objects_id_seq postgres
+230; 1259 16476 TABLE public users postgres
+229; 1259 16475 SEQUENCE public users_id_seq postgres
+3586; 0 0 SEQUENCE OWNED BY public users_id_seq postgres
+3351; 2604 16493 DEFAULT public auth_sessions id postgres
+3355; 2604 16558 DEFAULT public backup_test id postgres
+3353; 2604 16512 DEFAULT public permissions id postgres
+3354; 2604 16524 DEFAULT public roles id postgres
+3345; 2604 16443 DEFAULT public service_status_history id postgres
+3343; 2604 16406 DEFAULT public service_types id postgres
+3344; 2604 16414 DEFAULT public services id postgres
+3347; 2604 16461 DEFAULT public stored_objects id postgres
+3349; 2604 16479 DEFAULT public users id postgres
+3571; 0 17220 TABLE DATA lr44_lab backup_test postgres
+3554; 0 16423 TABLE DATA public alembic_version postgres
+3562; 0 16490 TABLE DATA public auth_sessions postgres
+3569; 0 16555 TABLE DATA public backup_test postgres
+3564; 0 16509 TABLE DATA public permissions postgres
+3567; 0 16532 TABLE DATA public role_permissions postgres
+3566; 0 16521 TABLE DATA public roles postgres
+3556; 0 16440 TABLE DATA public service_status_history postgres
+3551; 0 16403 TABLE DATA public service_types postgres
+3553; 0 16411 TABLE DATA public services postgres
+3558; 0 16458 TABLE DATA public stored_objects postgres
+3560; 0 16476 TABLE DATA public users postgres
+3587; 0 0 SEQUENCE SET lr44_lab backup_test_id_seq postgres
+3588; 0 0 SEQUENCE SET public auth_sessions_id_seq postgres
+3589; 0 0 SEQUENCE SET public backup_test_id_seq postgres
+3590; 0 0 SEQUENCE SET public permissions_id_seq postgres
+3591; 0 0 SEQUENCE SET public roles_id_seq postgres
+3592; 0 0 SEQUENCE SET public service_status_history_id_seq postgres
+3593; 0 0 SEQUENCE SET public service_types_id_seq postgres
+3594; 0 0 SEQUENCE SET public services_id_seq postgres
+3595; 0 0 SEQUENCE SET public stored_objects_id_seq postgres
+3596; 0 0 SEQUENCE SET public users_id_seq postgres
+3396; 2606 17228 CONSTRAINT lr44_lab backup_test backup_test_pkey postgres
+3368; 2606 16428 CONSTRAINT public alembic_version alembic_version_pkc postgres
+3380; 2606 16500 CONSTRAINT public auth_sessions auth_sessions_pkey postgres
+3394; 2606 16563 CONSTRAINT public backup_test backup_test_pkey postgres
+3384; 2606 16517 CONSTRAINT public permissions permissions_pkey postgres
+3392; 2606 16538 CONSTRAINT public role_permissions role_permissions_pkey postgres
+3388; 2606 16529 CONSTRAINT public roles roles_pkey postgres
+3370; 2606 16451 CONSTRAINT public service_status_history service_status_history_pkey postgres
+3362; 2606 16409 CONSTRAINT public service_types service_types_pkey postgres
+3366; 2606 16417 CONSTRAINT public services services_pkey postgres
+3372; 2606 16472 CONSTRAINT public stored_objects stored_objects_pkey postgres
+3382; 2606 16502 CONSTRAINT public auth_sessions uq_auth_sessions_token postgres
+3386; 2606 16519 CONSTRAINT public permissions uq_permissions_code postgres
+3390; 2606 16531 CONSTRAINT public roles uq_roles_name postgres
+3364; 2606 16433 CONSTRAINT public service_types uq_service_types_name postgres
+3374; 2606 16474 CONSTRAINT public stored_objects uq_stored_objects_storage_name postgres
+3376; 2606 16488 CONSTRAINT public users uq_users_username postgres
+3378; 2606 16486 CONSTRAINT public users users_pkey postgres
+3400; 2606 16503 FK CONSTRAINT public auth_sessions auth_sessions_user_id_fkey postgres
+3399; 2606 16549 FK CONSTRAINT public users fk_users_role_id_roles postgres
+3401; 2606 16539 FK CONSTRAINT public role_permissions role_permissions_permission_id_fkey postgres
+3402; 2606 16544 FK CONSTRAINT public role_permissions role_permissions_role_id_fkey postgres
+3398; 2606 16452 FK CONSTRAINT public service_status_history service_status_history_service_id_fkey postgres
+3397; 2606 16418 FK CONSTRAINT public services services_type_id_fkey postgres

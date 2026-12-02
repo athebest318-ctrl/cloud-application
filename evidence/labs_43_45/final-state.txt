@@ -1,0 +1,20 @@
+active
+active
+enabled
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client
+[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client
+[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others
+[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others
+
+LISTEN 0      4096        127.0.0.1:8080       0.0.0.0:*
+LISTEN 0      511      172.30.86.85:80         0.0.0.0:*
+LISTEN 0      511      172.30.86.85:443        0.0.0.0:*
+NAME                           IMAGE                           COMMAND                  SERVICE        CREATED       STATUS                    PORTS
+cloudapp-lr38-app-1            cloud-application:lr37-stable   "python run.py"          app            3 days ago    Up 6 minutes (healthy)    127.0.0.1:8080->8000/tcp
+cloudapp-lr38-db-1             postgres:18                     "docker-entrypoint.s…"   db             11 days ago   Up 22 minutes (healthy)   5432/tcp
+cloudapp-lr38-notification-1   cloud-application:lr37-stable   "python -m uvicorn a…"   notification   11 days ago   Up 22 minutes (healthy)   8000/tcp
+/var/run/postgresql:5432 - accepting connections
