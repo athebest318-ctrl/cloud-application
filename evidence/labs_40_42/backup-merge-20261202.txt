@@ -1,0 +1,27 @@
+Private verification directory: /root/cloudapp-backup-merge-20261202-kCdZt0
+=== Real PostgreSQL archive using CLOUDAPP_* parameters ===
+Starting Cloud Application backup
+Database: cloud_application
+Time: 2026-12-02T16:24:22+05:00
+Backup completed successfully
+Backup file: /root/cloudapp-backup-merge-20261202-kCdZt0/real/cloudapp_20261202T112422Z_4UCERb.dump
+File: /root/cloudapp-backup-merge-20261202-kCdZt0/real/cloudapp_20261202T112422Z_4UCERb.dump
+Backup size: 28K
+Finished: 2026-12-02T16:24:22+05:00
+cloudapp_20261202T112422Z_4UCERb.dump: OK
+700 /root/cloudapp-backup-merge-20261202-kCdZt0/real
+600 /root/cloudapp-backup-merge-20261202-kCdZt0/real/cloudapp_20261202T112422Z_4UCERb.dump
+600 /root/cloudapp-backup-merge-20261202-kCdZt0/real/cloudapp_20261202T112422Z_4UCERb.dump.sha256
+=== Legacy BACKUP_DIR support ===
+Starting Cloud Application backup
+Database: cloud_application
+Time: 2026-12-02T16:24:24+05:00
+Backup completed successfully
+Backup file: /root/cloudapp-backup-merge-20261202-kCdZt0/legacy/cloudapp_20261202T112424Z_KgrR75.dump
+File: /root/cloudapp-backup-merge-20261202-kCdZt0/legacy/cloudapp_20261202T112424Z_KgrR75.dump
+Backup size: 28K
+Finished: 2026-12-02T16:24:24+05:00
+cloudapp_20261202T112424Z_KgrR75.dump: OK
+=== Failure handling with isolated Docker stub (no live database changes) ===
+dump: nonzero exit, no published archive, temporary file removed; PASS
+unreadable: nonzero exit, no published archive, temporary file removed; PASS

@@ -27,6 +27,9 @@ reports/_assets/
 pki/
 tls/
 *.lr42.bak
+# LR44 Database backups
 backups/
 *.dump
 *.dump.*
+*.sql.tmp
+*.dump.tmp

@@ -35,6 +35,9 @@ sudo iptables -L CLOUDAPP-LR40 -n -v --line-numbers
 Дополнительно поддерживается `CLOUDAPP_BACKUP_DIR`. Архив Custom и SHA-256
 создаются с правами 0600 в каталоге 0700. Имена уникальны даже при
 одновременном запуске. Проверяются размер и читаемость архива.
+После согласования с ЛР 44 каталог по умолчанию — `$HOME/cloud-application/backups`;
+также сохранён параметр `BACKUP_DIR`. Для каталога из протоколов ЛР 41
+задайте `CLOUDAPP_BACKUP_DIR=/opt/cloud-application/deploy/backups`.
 
 ```sh
 cd /opt/cloud-application/deploy/backups
