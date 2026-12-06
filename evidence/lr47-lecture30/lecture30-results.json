@@ -1,0 +1,29 @@
+{
+  "case": "CA-AUTH-01",
+  "pytest": {
+    "url": "http://127.0.0.1:8080",
+    "passed": 1
+  },
+  "https": {
+    "address": "https://cloudapp.test/auth/me",
+    "status": 401,
+    "www_authenticate": "Bearer",
+    "body": {
+      "detail": "Authentication required"
+    }
+  },
+  "tls": {
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "san": [
+      [
+        "DNS",
+        "cloudapp.test"
+      ]
+    ]
+  },
+  "project_tests": {
+    "passed": 40,
+    "warnings": 2
+  }
+}

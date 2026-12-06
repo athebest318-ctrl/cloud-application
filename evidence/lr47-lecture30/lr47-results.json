@@ -1,0 +1,243 @@
+{
+  "address": "https://cloudapp.test",
+  "linux_ip": "172.30.86.85",
+  "windows_ip": "172.30.80.1",
+  "repository_revision": "54b35d8",
+  "runtime_revision": "673e97690b557a5b2e8131d7677407e24108cdf8",
+  "runtime_state": "NAME                           IMAGE                           COMMAND                  SERVICE        CREATED       STATUS                        PORTS\ncloudapp-lr38-app-1            cloud-application:lr37-stable   \"python run.py\"          app            8 days ago    Up About a minute (healthy)   127.0.0.1:8080->8000/tcp\ncloudapp-lr38-db-1             postgres:18                     \"docker-entrypoint.s…\"   db             2 weeks ago   Up About a minute (healthy)   5432/tcp\ncloudapp-lr38-notification-1   cloud-application:lr37-stable   \"python -m uvicorn a…\"   notification   2 weeks ago   Up About a minute (healthy)   8000/tcp\nactive\nStatus: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 172.30.86.85 443/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 443 client\n[ 2] 172.30.86.85 80/tcp on eth0 ALLOW IN    172.30.80.1                # LR43 allow 80 client\n[ 3] 172.30.86.85 443/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 443 others\n[ 4] 172.30.86.85 80/tcp on eth0 DENY IN     Anywhere                   # LR43 deny 80 others",
+  "rows": [
+    {
+      "case": "TC-001",
+      "expected": "200, status=ok, service=Cloud Application и поля окружения",
+      "actual": "HTTP 200, status=ok, service=CloudApplication; поля окружения есть",
+      "status": "FAIL"
+    },
+    {
+      "case": "TC-002",
+      "expected": "Проверка CA, имени и срока, HTTP 200",
+      "actual": "TLSv1.3, DNS cloudapp.test, доверенный CA, HTTP 200",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-003",
+      "expected": "Swagger и OpenAPI доступны, список операций отображается",
+      "actual": "HTTPS /docs=200 и /openapi.json=200. Edge загрузил Swagger, ручной GET /status=200 на loopback",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-004",
+      "expected": "200, ID, username, administrator, users.manage",
+      "actual": "HTTP 200, ID=6, роль=administrator, users.manage=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-005 / TD-01",
+      "expected": "201, нормализация, чтение созданной записи, пароль отсутствует",
+      "actual": "HTTP 201, ID=7, GET 200; одна запись, только id/username/created_at",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-005 / TD-05",
+      "expected": "201, нормализация, чтение созданной записи, пароль отсутствует",
+      "actual": "HTTP 201, ID=8, GET 200; одна запись, только id/username/created_at",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-006",
+      "expected": "404, User not found при достаточных правах",
+      "actual": "ID=999999 отсутствует до запроса, HTTP 404, User not found",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-007 / TD-02",
+      "expected": "422, password / string_too_short, запись не создана",
+      "actual": "HTTP 422, password / string_too_short; запись отсутствует=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-007 / TD-03",
+      "expected": "422, password / missing, запись не создана",
+      "actual": "HTTP 422, password / missing; запись отсутствует=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-007 / TD-04",
+      "expected": "422, username / string_type, запись не создана",
+      "actual": "HTTP 422, username / string_type; запись отсутствует=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-007 / TD-06",
+      "expected": "422, username / string_too_short, запись не создана",
+      "actual": "HTTP 422, username / string_too_short; запись отсутствует=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-008",
+      "expected": "401, WWW-Authenticate: Bearer, только detail",
+      "actual": "HTTP 401, Authentication required",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-008 (маршрут ЛР 46)",
+      "expected": "401, WWW-Authenticate: Bearer, только detail",
+      "actual": "HTTP 401, Authentication required",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-009",
+      "expected": "200, сеанс создан, /auth/me соответствует учебной записи",
+      "actual": "login HTTP 200, token_type=session; /auth/me 200, роль viewer",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-010",
+      "expected": "401, Invalid username or password, токен/новый сеанс отсутствуют",
+      "actual": "HTTP 401, Invalid username or password; количество сеансов не изменилось=True",
+      "status": "PASS"
+    },
+    {
+      "case": "TC-011 / СРСП",
+      "expected": "403 для viewer без roles.manage",
+      "actual": "HTTP 403, Insufficient permissions: roles.manage",
+      "status": "PASS"
+    }
+  ],
+  "status_body": {
+    "status": "ok",
+    "service": "CloudApplication",
+    "environment": "production",
+    "host": "0.0.0.0",
+    "port": 8000,
+    "api_prefix": "/api"
+  },
+  "status_recheck": [
+    "CloudApplication"
+  ],
+  "tls": {
+    "version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "san": [
+      [
+        "DNS",
+        "cloudapp.test"
+      ]
+    ]
+  },
+  "openapi": {
+    "title": "CloudApplication",
+    "version": "0.8",
+    "routes": [
+      "/access/roles",
+      "/access/users/{user_id}",
+      "/auth/login",
+      "/auth/me",
+      "/auth/register",
+      "/objects",
+      "/services",
+      "/status"
+    ],
+    "register": {
+      "username": {
+        "type": "string",
+        "maxLength": 50,
+        "minLength": 3
+      },
+      "password": {
+        "type": "string",
+        "maxLength": 100,
+        "minLength": 6
+      }
+    },
+    "missing_user_documented_statuses": [
+      "200",
+      "422"
+    ]
+  },
+  "docs_http": {
+    "status": 200,
+    "openapi_status": 200,
+    "swagger_bootstrap": true,
+    "required_operations": true
+  },
+  "validation_summary": [
+    {
+      "dataset": "TD-02",
+      "http": 422,
+      "location": [
+        "body",
+        "password"
+      ],
+      "type": "string_too_short",
+      "matches_expected": true,
+      "database_unchanged": true
+    },
+    {
+      "dataset": "TD-03",
+      "http": 422,
+      "location": [
+        "body",
+        "password"
+      ],
+      "type": "missing",
+      "matches_expected": true,
+      "database_unchanged": true
+    },
+    {
+      "dataset": "TD-04",
+      "http": 422,
+      "location": [
+        "body",
+        "username"
+      ],
+      "type": "string_type",
+      "matches_expected": true,
+      "database_unchanged": true
+    },
+    {
+      "dataset": "TD-06",
+      "http": 422,
+      "location": [
+        "body",
+        "username"
+      ],
+      "type": "string_too_short",
+      "matches_expected": true,
+      "database_unchanged": true
+    }
+  ],
+  "logout": {
+    "http": 200,
+    "closed": 1,
+    "me_after_logout": 401
+  },
+  "cleanup": {
+    "ids": [
+      6,
+      7,
+      8
+    ],
+    "remaining_users": 0
+  },
+  "final_status": {
+    "http": 200,
+    "status": "ok"
+  },
+  "swagger_browser": {
+    "browser": "Microsoft Edge",
+    "url": "http://127.0.0.1:8080/docs",
+    "ui": "CloudApplication 0.8, OAS 3.1, Authorize и карточки операций, включая GET /status",
+    "manual_action": "GET /status, Try it out, Execute",
+    "server_response": 200,
+    "service": "CloudApplication"
+  },
+  "summary": {
+    "PASS": 7,
+    "FAIL": 1,
+    "BLOCKED": 0,
+    "NOT RUN": 0,
+    "mandatory_cases": 8,
+    "percent": 87.5,
+    "extra_pass": 3
+  }
+}
