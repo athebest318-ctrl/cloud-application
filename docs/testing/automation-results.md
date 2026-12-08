@@ -1,10 +1,10 @@
 # ЛР 48 — Автоматизация тестирования
 
-Исходная версия проекта: 54b35d8. Контракт проверен по маршрутам system.py, auth.py и authorization.py. Протокол ЛР46 имеется; отдельный протокол ЛР47 не обнаружен. TC-008 адаптирован на GET /auth/me согласно методичке.
+Исходная версия проекта: 54b35d8. Контракт проверен по маршрутам system.py, auth.py и authorization.py. Использованы протокол ЛР46 и [протокол ЛР47 от 06.12.2026 (PR № 15)](https://github.com/athebest318-ctrl/cloud-application/blob/work/lr47-lecture30/docs/testing/test-results.md#прогон-лр-47-от-6-декабря-2026-года). В ЛР47 пройдены 7 из 8 обязательных случаев. TC-001 получил HTTP 200 и `status=ok`, но `service=CloudApplication` вместо ожидаемого `Cloud Application`. Это результат ЛР47, а не новый прогон ЛР48. Точное ожидание в автотесте сохранено до уточнения контракта. TC-008 адаптирован на GET /auth/me согласно методичке.
 
 | Функция | Случай | Ожидание | Реальный учебный стенд |
 |---|---|---|---|
-| test_tc001_status | TC-001 | 200, status=ok | NOT RUN |
+| test_tc001_status | TC-001 | 200, `status=ok`, `service=Cloud Application` | NOT RUN |
 | test_tc002_https | TC-002 | TLS и 200 | NOT RUN |
 | test_tc003_docs | TC-003 | 200, HTML Swagger | NOT RUN |
 | test_tc003_openapi | TC-003 | 200, OpenAPI | NOT RUN |
