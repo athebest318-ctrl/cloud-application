@@ -1,0 +1,27 @@
+# ЛР 48 — Автоматизация тестирования
+
+Исходная версия проекта: 54b35d8. Контракт проверен по маршрутам system.py, auth.py и authorization.py. Протокол ЛР46 имеется; отдельный протокол ЛР47 не обнаружен. TC-008 адаптирован на GET /auth/me согласно методичке.
+
+| Функция | Случай | Ожидание | Реальный учебный стенд |
+|---|---|---|---|
+| test_tc001_status | TC-001 | 200, status=ok | NOT RUN |
+| test_tc002_https | TC-002 | TLS и 200 | NOT RUN |
+| test_tc003_docs | TC-003 | 200, HTML Swagger | NOT RUN |
+| test_tc003_openapi | TC-003 | 200, OpenAPI | NOT RUN |
+| test_tc008_unauthenticated | TC-008 | 401, Authentication required | NOT RUN |
+
+## Запуск на разрешённом Windows-клиенте
+
+```powershell
+py -m venv .venv-test
+.\.venv-test\Scripts\python.exe -m pip install pytest httpx
+$env:CLOUDAPP_URL = "https://cloudapp.test"
+$env:CLOUDAPP_CA = "$env:USERPROFILE\Downloads\cloudapp-lab-ca.crt"
+Test-Path $env:CLOUDAPP_CA
+.\.venv-test\Scripts\python.exe -m pytest tests/test_lr48_api.py -v
+.\.venv-test\Scripts\python.exe -m pytest tests/test_lr48_api.py -q
+```
+
+Имя cloudapp.test должно разрешаться в актуальный адрес учебного WSL. Не отключать TLS. Если обе переменные отсутствуют, тесты пропускаются, чтобы не ломать существующий локальный pytest suite; SKIPPED не считается PASS.
+
+Для контролируемого отказа временно заменить только первое ожидание 200 на 201, выполнить test_tc001_status отдельно, вернуть 200 и повторить весь набор. Сохранить вывод всех четырёх запусков. Никаких изменений серверных данных. Результаты реального стенда пока не получены.
