@@ -112,7 +112,17 @@ def test_viewer_can_read_but_cannot_write_or_administer(client: TestClient) -> N
         == 403
     )
     assert client.get("/objects", headers=auth(token)).status_code == 200
-    assert client.get("/access/roles", headers=auth(token)).status_code == 403
+    roles_denied = client.get("/access/roles", headers=auth(token))
+    assert roles_denied.status_code == 403
+    body = roles_denied.json()
+    assert isinstance(body, dict)
+    assert set(body) == {"detail"}
+    assert body["detail"] == "Insufficient permissions: roles.manage"
+    protected_fields = {
+        "id", "username", "role", "roles", "permissions", "password",
+        "password_hash", "access_token", "token",
+    }
+    assert protected_fields.isdisjoint(body)
 
 
 def test_operator_can_write_services_and_objects_but_not_access_model(
