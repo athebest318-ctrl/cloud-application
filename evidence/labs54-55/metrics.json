@@ -1,0 +1,72 @@
+{
+  "measurements": [
+    {
+      "utc": "2026-12-18T13:26:10+00:00",
+      "epoch": 1797600370.2807024,
+      "cpu": 2.4518485720611216,
+      "ram": 7.871818234861538,
+      "disk": 0.39402825445836764,
+      "api": 1.0,
+      "duration_ms": 4.031707000024198,
+      "http": 200.0,
+      "system_scrape_epoch": 1797600361.167,
+      "application_scrape_epoch": 1797600366.904
+    },
+    {
+      "utc": "2026-12-18T13:26:30+00:00",
+      "epoch": 1797600390.2871478,
+      "cpu": 2.2353896703215526,
+      "ram": 7.595220609686648,
+      "disk": 0.394028633331325,
+      "api": 1.0,
+      "duration_ms": 5.5027030000189825,
+      "http": 200.0,
+      "system_scrape_epoch": 1797600376.167,
+      "application_scrape_epoch": 1797600381.906
+    },
+    {
+      "utc": "2026-12-18T13:26:50+00:00",
+      "epoch": 1797600410.2925835,
+      "cpu": 1.3586805619828612,
+      "ram": 7.78102232550284,
+      "disk": 0.39190391378682204,
+      "api": 1.0,
+      "duration_ms": 4.221873999995296,
+      "http": 200.0,
+      "system_scrape_epoch": 1797600406.167,
+      "application_scrape_epoch": 1797600396.904
+    }
+  ],
+  "targets": [
+    {
+      "labels": {
+        "instance": "127.0.0.1:9108",
+        "job": "application"
+      },
+      "scrapeUrl": "http://127.0.0.1:9108/application",
+      "lastError": "",
+      "health": "up",
+      "lastScrape": "2026-12-18T13:26:36.904578206Z",
+      "scrapeInterval": "15s"
+    },
+    {
+      "labels": {
+        "instance": "127.0.0.1:9108",
+        "job": "system"
+      },
+      "scrapeUrl": "http://127.0.0.1:9108/system",
+      "lastError": "",
+      "health": "up",
+      "lastScrape": "2026-12-18T13:26:46.167483371Z",
+      "scrapeInterval": "15s"
+    }
+  ],
+  "promql": {
+    "cpu": "100*(1-rate(lab_cpu_idle_ticks_total[1m])/rate(lab_cpu_total_ticks_total[1m]))",
+    "ram": "100*lab_memory_used_ratio",
+    "disk": "100*lab_disk_used_ratio",
+    "api": "lab_api_probe_success",
+    "duration_ms": "1000*lab_api_probe_duration_seconds",
+    "http": "lab_api_http_status"
+  }
+}

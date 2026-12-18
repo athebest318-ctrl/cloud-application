@@ -1,0 +1,16 @@
+{
+  "source": "Prometheus",
+  "uid": "cloudapp-prometheus",
+  "url": "http://127.0.0.1:9090",
+  "health": {
+    "details": {
+      "application": "Prometheus",
+      "features": {
+        "rulerApiEnabled": false
+      }
+    },
+    "message": "Successfully queried the Prometheus API.",
+    "status": "OK"
+  },
+  "dashboard_url": "/d/cloudapp-lr55/cloud-application-e28093-uchebnyj-stend"
+}
