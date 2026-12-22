@@ -35,3 +35,7 @@ backups/
 *.dump.tmp
 network-policy-lr43.env
 *.lr43.bak
+
+# LR48 local test environment
+.venv-test/
+*.crt
