@@ -65,4 +65,4 @@ docker compose exec -T db pg_restore -U postgres -d UNIQUE_TEST_DATABASE \
 Закрытые ключи и материалы локального CA хранятся только в Linux.
 
 Протоколы: `evidence/labs_40_42/`. Word и текстовые отчёты:
-`reports/labs_40_42/` и `docs/reports/lr40.md` — `lr42.md`.
+`reports/` и `docs/reports/lr40.md` — `lr42.md`.
