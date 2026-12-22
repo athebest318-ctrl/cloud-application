@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "utc": "2026-12-19T07:24:38.601Z",
+    "status": 200,
+    "service": "CloudApplication-LR57",
+    "read_status": 200,
+    "read": {
+      "id": 1,
+      "name": "Web Service",
+      "status": "running"
+    },
+    "states": "NAME                           IMAGE                           COMMAND                  SERVICE        CREATED              STATUS                          PORTS\ncloudapp-lr57-app-1            cloud-application:lr37-stable   \"python run.py\"          app            About a minute ago   Up About a minute (healthy)     127.0.0.1:8157->8000/tcp\ncloudapp-lr57-db-1             postgres:18                     \"docker-entrypoint.s…\"   db             About a minute ago   Up About a minute (healthy)     5432/tcp\ncloudapp-lr57-migrate-1        cloud-application:lr37-stable   \"sh -c 'alembic upgr…\"   migrate        About a minute ago   Exited (0) About a minute ago   \ncloudapp-lr57-notification-1   cloud-application:lr37-stable   \"python -m uvicorn a…\"   notification   About a minute ago   Up About a minute (healthy)     8000/tcp"
+  },
+  "stopAt": "2026-12-19T07:24:40.657Z",
+  "fault": {
+    "utc": "2026-12-19T07:24:41.421Z",
+    "status": 502,
+    "server": "nginx/1.24.0 (Ubuntu)"
+  },
+  "diagnostics": {
+    "utc": "2026-12-19T07:24:42.813Z",
+    "states": "NAME                           IMAGE                           COMMAND                  SERVICE        CREATED              STATUS                              PORTS\ncloudapp-lr57-app-1            cloud-application:lr37-stable   \"python run.py\"          app            About a minute ago   Exited (0) Less than a second ago   \ncloudapp-lr57-db-1             postgres:18                     \"docker-entrypoint.s…\"   db             About a minute ago   Up About a minute (healthy)         5432/tcp\ncloudapp-lr57-migrate-1        cloud-application:lr37-stable   \"sh -c 'alembic upgr…\"   migrate        About a minute ago   Exited (0) About a minute ago       \ncloudapp-lr57-notification-1   cloud-application:lr37-stable   \"python -m uvicorn a…\"   notification   About a minute ago   Up About a minute (healthy)         8000/tcp",
+    "inspected": "exited 0 2026-12-19T07:24:41.228529431Z",
+    "appLog": [
+      "app-1  | 2026-12-19T07:24:40.969972913Z INFO:     Shutting down",
+      "app-1  | 2026-12-19T07:24:41.070982011Z INFO:     Waiting for application shutdown.",
+      "app-1  | 2026-12-19T07:24:41.071353501Z INFO:     Application shutdown complete.",
+      "app-1  | 2026-12-19T07:24:41.071371380Z INFO:     Finished server process [1]"
+    ],
+    "dbLog": [
+      "db-1  | 2026-12-19T07:23:10.012385249Z 2026-12-19 07:23:10.012 UTC [1] LOG:  database system is ready to accept connections"
+    ],
+    "ready": "/var/run/postgresql:5432 - accepting connections",
+    "nginxLog": [
+      "2026/12/19 12:24:41 [error] 4295#4295: *5 connect() failed (111: Connection refused) while connecting to upstream, client: 127.0.0.1, server: cloudapp.test, request: \"GET /status HTTP/1.1\", upstream: \"http://127.0.0.1:8157/status\", host: \"cloudapp.test:8457\""
+    ],
+    "previous_monitor_value": "1"
+  },
+  "isolated": true
+}

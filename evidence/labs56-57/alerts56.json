@@ -1,0 +1,84 @@
+{
+  "initial": {
+    "system": 1,
+    "application": 1
+  },
+  "initial_at": "2026-12-19T07:22:35.655Z",
+  "timeline": {
+    "stop": "2026-12-19T07:22:36.148Z",
+    "pending": "2026-12-19T07:22:48.953Z",
+    "firing": "2026-12-19T07:23:18.697Z",
+    "resume": "2026-12-19T07:23:23.345Z",
+    "up": "2026-12-19T07:23:37.948Z",
+    "inactive": "2026-12-19T07:23:48.832Z"
+  },
+  "pending": [
+    {
+      "state": "pending",
+      "job": "application",
+      "activeAt": "2026-12-19T07:22:47.578769238Z"
+    },
+    {
+      "state": "pending",
+      "job": "system",
+      "activeAt": "2026-12-19T07:22:47.578769238Z"
+    }
+  ],
+  "firing": [
+    {
+      "state": "firing",
+      "job": "system",
+      "activeAt": "2026-12-19T07:22:47.578769238Z"
+    },
+    {
+      "state": "firing",
+      "job": "application",
+      "activeAt": "2026-12-19T07:22:47.578769238Z"
+    }
+  ],
+  "down": {
+    "system": 0,
+    "application": 0
+  },
+  "probe_while_stopped": [],
+  "webhook_firing": [
+    {
+      "utc": "2026-12-19T07:23:22.581Z",
+      "message": "firing LabScrapeUnavailable"
+    },
+    {
+      "utc": "2026-12-19T07:23:22.581Z",
+      "message": "firing LabScrapeUnavailable"
+    }
+  ],
+  "recovered": {
+    "system": 1,
+    "application": 1
+  },
+  "webhook_resolved": [
+    {
+      "utc": "2026-12-19T07:23:37.582Z",
+      "message": "resolved LabScrapeUnavailable"
+    },
+    {
+      "utc": "2026-12-19T07:23:52.585Z",
+      "message": "resolved LabScrapeUnavailable"
+    }
+  ],
+  "finished_at": "2026-12-19T07:23:53.265Z",
+  "final_validation": {
+    "utc": "2026-12-19T07:25:30.604Z",
+    "up": [
+      {
+        "job": "system",
+        "value": "1"
+      },
+      {
+        "job": "application",
+        "value": "1"
+      }
+    ],
+    "api_probe": 1,
+    "grafana": true
+  }
+}
