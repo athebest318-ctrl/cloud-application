@@ -17,3 +17,6 @@ evidence/
 tests/
 *.log
 *.sqlite3
+
+# Isolated local launcher settings and secrets
+.local-run/

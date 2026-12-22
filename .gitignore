@@ -39,3 +39,6 @@ network-policy-lr43.env
 # LR48 local test environment
 .venv-test/
 *.crt
+
+# Isolated local launcher settings and secrets
+.local-run/
