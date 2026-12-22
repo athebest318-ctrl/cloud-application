@@ -1,0 +1,8 @@
+Release override static checks | UTC 2026-12-22T10:43:26.263+00:00
+PASS  only app service overridden
+PASS  only image field overridden
+PASS  release tag required
+OLD image ID: unavailable
+NEW image ID: unavailable
+Distinct local images: NOT VERIFIED
+Deploy / rollback: BLOCKED (no Docker)

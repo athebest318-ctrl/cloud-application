@@ -1,0 +1,9 @@
+Actual exporter on localhost; target = local notification TLS endpoint
+API success: 1 -> 0 -> 1
+API HTTP: 200 -> 0 -> 200
+System endpoint HTTP 200
+lab_cpu_total_ticks_total 487110
+lab_cpu_idle_ticks_total 485803
+lab_memory_used_ratio 0.07516934392846564
+lab_disk_used_ratio 0.0
+Prometheus scrape, alert firing, Grafana: NOT TESTED

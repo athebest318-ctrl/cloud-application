@@ -1,0 +1,14 @@
+Repository a5dd06726ca4500264ca7722ac1376d28d85f6ca
+UTC 2026-12-22T10:43:26.263+00:00
+Static checks (YAML / source, not Docker Compose runtime)
+PASS  services: app, db, migrate, notification
+PASS  app DB_HOST=db
+PASS  db has no published host port
+PASS  app waits for migrate exit 0
+PASS  named volumes: postgres_data, object_data
+PASS  database password via file secret
+PASS  app default loopback binding
+PASS  main API declares GET /status
+PASS  auth router declares GET /me
+Docker CLI: NOT INSTALLED
+Compose runtime: BLOCKED

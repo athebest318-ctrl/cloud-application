@@ -1,0 +1,8 @@
+Repository a5dd0672 | current Dockerfile
+PASS  Python 3.14 slim, pinned digest
+PASS  requirements layer before app source
+PASS  non-root USER appuser
+PASS  EXPOSE 8000
+PASS  CMD launches run.py
+PASS  secrets, env, certs and venv excluded
+Docker build / inspect / image history: BLOCKED
